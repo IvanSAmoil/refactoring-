@@ -89,6 +89,11 @@ def test_zero_quantity_is_rejected(service: BillingService) -> None:
         service.add_order("Dana", [{"name": "mouse", "quantity": 0}])
 
 
+def test_non_numeric_quantity_is_rejected(service: BillingService) -> None:
+    with pytest.raises(WarehouseError, match="Invalid item"):
+        service.add_order("Dana", [{"name": "mouse", "quantity": "many"}])
+
+
 def test_not_enough_stock_is_rejected(service: BillingService) -> None:
     with pytest.raises(WarehouseError, match="Not enough stock"):
         service.add_order("Dana", [{"name": "monitor", "quantity": 3}])
