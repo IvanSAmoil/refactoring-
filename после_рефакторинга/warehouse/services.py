@@ -62,7 +62,7 @@ class BillingService:
         return order
 
     def restock(self, name: str, quantity: int) -> bool:
-        normalized_name = name.lower().strip()
+        normalized_name = normalize_item_name(name)
         if normalized_name not in self.catalog.items:
             raise WarehouseError("Unknown item")
         if quantity <= 0:
@@ -92,7 +92,7 @@ class BillingService:
     def _prepare_lines(self, items: list[dict[str, object]]) -> list[OrderLine]:
         lines: list[OrderLine] = []
         for item in items:
-            name = str(item.get("name", "")).lower().strip()
+            name = normalize_item_name(str(item.get("name", "")))
             try:
                 quantity = int(item.get("quantity", 0))
             except (TypeError, ValueError) as error:
@@ -122,3 +122,7 @@ class BillingService:
                 price=item.price,
                 stock=item.stock - line.quantity,
             )
+
+
+def normalize_item_name(name: str) -> str:
+    return name.lower().strip()

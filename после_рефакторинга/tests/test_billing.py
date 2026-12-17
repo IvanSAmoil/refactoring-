@@ -125,7 +125,7 @@ def test_stock_is_reserved_after_order(service: BillingService) -> None:
 def test_restock_and_low_stock_report(
     service: BillingService,
 ) -> None:
-    service.restock("monitor", 3)
+    service.restock("  MONITOR  ", 3)
     assert service.catalog.items["monitor"].stock == 5
     assert ("monitor", 5) in service.low_stock_report()
 
