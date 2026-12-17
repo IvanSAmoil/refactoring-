@@ -1,6 +1,7 @@
 #!/usr/bin/env sh
 set -e
 
+cd после_рефакторинга
 python -m ruff check .
 python -m ruff format --check .
 python -m pytest
